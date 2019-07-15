@@ -10,7 +10,7 @@ First, create a parent project:
 mvn archetype:generate \
 -DarchetypeGroupId=org.apache.maven.archetypes \
 -DarchetypeArtifactId=maven-archetype-quickstart \
--DarchetypeVersion=1.4 \
+-DarchetypeVersion=RELEASE \
 -DgroupId=in.nimbo \
 -DartifactId=search-engine
 ```
@@ -28,21 +28,21 @@ cd search-engine
 mvn archetype:generate \
 -DarchetypeGroupId=org.apache.maven.archetypes \
 -DarchetypeArtifactId=maven-archetype-quickstart \
--DarchetypeVersion=1.4 \
+-DarchetypeVersion=RELEASE \
 -DgroupId=in.nimbo \
 -DartifactId=UI  
 
 mvn archetype:generate \
 -DarchetypeGroupId=org.apache.maven.archetypes \
 -DarchetypeArtifactId=maven-archetype-quickstart \
--DarchetypeVersion=1.4 \
+-DarchetypeVersion=RELEASE \
 -DgroupId=in.nimbo \
 -DartifactId=Service  
 
 mvn archetype:generate \
 -DarchetypeGroupId=org.apache.maven.archetypes \
 -DarchetypeArtifactId=maven-archetype-quickstart \
--DarchetypeVersion=1.4 \
+-DarchetypeVersion=RELEASE \
 -DgroupId=in.nimbo \
 -DartifactId=EngineCore  
 ```  
