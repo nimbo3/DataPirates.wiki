@@ -7,7 +7,12 @@ Parent POM that leverages this functionality is called an aggregate POM.Basicall
  ### 4.1) Generating Parent POM:
 First, create a parent project:  
 ```
-mvn archetype:generate -DgroupId=org.baeldung -DartifactId=parent-project
+mvn archetype:generate \
+-DarchetypeGroupId=org.apache.maven.archetypes \
+-DarchetypeArtifactId=maven-archetype-quickstart \
+-DarchetypeVersion=1.4 \
+-DgroupId=in.nimbo \
+-DartifactId=search-engine-parent-project
 ```
 Now we have to open the **pom.xml** file located in the parent’s directory and change the packaging to pom:  
 ```xml
