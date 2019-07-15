@@ -28,3 +28,7 @@ and then enter server password
 ```
 ssh remote_username@server_ip_address
 ```
+5. To check the public key added to server, go to 
+```
+/.ssh/authorized_keys
+```
