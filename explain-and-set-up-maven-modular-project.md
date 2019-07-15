@@ -30,29 +30,29 @@ mvn archetype:generate \
 -DarchetypeArtifactId=maven-archetype-quickstart \
 -DarchetypeVersion=1.4 \
 -DgroupId=in.nimbo \
--DartifactId=core  
+-DartifactId=UI  
 
 mvn archetype:generate \
 -DarchetypeGroupId=org.apache.maven.archetypes \
 -DarchetypeArtifactId=maven-archetype-quickstart \
 -DarchetypeVersion=1.4 \
 -DgroupId=in.nimbo \
--DartifactId=service  
+-DartifactId=Service  
 
 mvn archetype:generate \
 -DarchetypeGroupId=org.apache.maven.archetypes \
 -DarchetypeArtifactId=maven-archetype-quickstart \
 -DarchetypeVersion=1.4 \
 -DgroupId=in.nimbo \
--DartifactId=webapp  
+-DartifactId=EngineCore  
 ```  
 
 After that, Maven will generate three submodules and modify for us the parent’s pom.xml file by adding some tags:
 ```xml
 <modules>  
-   <module>core</module>  
-   <module>service</module>  
-   <module>webapp</module>  
+   <module>UI</module>  
+   <module>Service</module>  
+   <module>EngineCore</module>  
 </modules>
 ```
 
