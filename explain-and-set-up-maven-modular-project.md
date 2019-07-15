@@ -25,9 +25,26 @@ However, we need to note, this is the place where all the configuration to be sh
  ### 4.2) Creating Submodules:  
 ```
 cd search-engine
-mvn archetype:generate -DgroupId=in.nimbo  -DartifactId=core  
-mvn archetype:generate -DgroupId=in.nimbo  -DartifactId=service  
-mvn archetype:generate -DgroupId=in.nimbo  -DartifactId=webapp  
+mvn archetype:generate \
+-DarchetypeGroupId=org.apache.maven.archetypes \
+-DarchetypeArtifactId=maven-archetype-quickstart \
+-DarchetypeVersion=1.4 \
+-DgroupId=in.nimbo \
+-DartifactId=core  
+
+mvn archetype:generate \
+-DarchetypeGroupId=org.apache.maven.archetypes \
+-DarchetypeArtifactId=maven-archetype-quickstart \
+-DarchetypeVersion=1.4 \
+-DgroupId=in.nimbo \
+-DartifactId=service  
+
+mvn archetype:generate \
+-DarchetypeGroupId=org.apache.maven.archetypes \
+-DarchetypeArtifactId=maven-archetype-quickstart \
+-DarchetypeVersion=1.4 \
+-DgroupId=in.nimbo \
+-DartifactId=webapp  
 ```  
 
 After that, Maven will generate three submodules and modify for us the parent’s pom.xml file by adding some tags:
