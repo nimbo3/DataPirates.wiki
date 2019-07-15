@@ -12,8 +12,10 @@ mvn archetype:generate \
 -DarchetypeArtifactId=maven-archetype-quickstart \
 -DarchetypeVersion=RELEASE \
 -DgroupId=in.nimbo \
--DartifactId=search-engine
+-DartifactId=search-engine \
+-DinteractiveMode=false
 ```
+ **Having set the interactiveMode false, batch-mode will automatically use default values instead of asking you via prompt for those values.**  
 Now we have to open the **pom.xml** file located in the parent’s directory and change the packaging to pom:  
 ```xml
 <packaging>pom</packaging>
@@ -30,21 +32,24 @@ mvn archetype:generate \
 -DarchetypeArtifactId=maven-archetype-quickstart \
 -DarchetypeVersion=RELEASE \
 -DgroupId=in.nimbo \
--DartifactId=UI  
+-DartifactId=UI  \
+-DinteractiveMode=false
 
 mvn archetype:generate \
 -DarchetypeGroupId=org.apache.maven.archetypes \
 -DarchetypeArtifactId=maven-archetype-quickstart \
 -DarchetypeVersion=RELEASE \
 -DgroupId=in.nimbo \
--DartifactId=Service  
+-DartifactId=Service  \
+-DinteractiveMode=false
 
 mvn archetype:generate \
 -DarchetypeGroupId=org.apache.maven.archetypes \
 -DarchetypeArtifactId=maven-archetype-quickstart \
 -DarchetypeVersion=RELEASE \
 -DgroupId=in.nimbo \
--DartifactId=EngineCore  
+-DartifactId=EngineCore  \
+-DinteractiveMode=false
 ```  
 
 After that, Maven will generate three submodules and modify for us the parent’s pom.xml file by adding some tags:
