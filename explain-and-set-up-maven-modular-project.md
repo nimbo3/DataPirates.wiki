@@ -12,7 +12,7 @@ mvn archetype:generate \
 -DarchetypeArtifactId=maven-archetype-quickstart \
 -DarchetypeVersion=1.4 \
 -DgroupId=in.nimbo \
--DartifactId=search-engine-parent-project
+-DartifactId=search-engine
 ```
 Now we have to open the **pom.xml** file located in the parent’s directory and change the packaging to pom:  
 ```xml
@@ -24,10 +24,10 @@ However, we need to note, this is the place where all the configuration to be sh
 
  ### 4.2) Creating Submodules:  
 ```
-cd parent-project
-mvn archetype:generate -DgroupId=org.baeldung  -DartifactId=core  
-mvn archetype:generate -DgroupId=org.baeldung  -DartifactId=service  
-mvn archetype:generate -DgroupId=org.baeldung  -DartifactId=webapp  
+cd search-engine
+mvn archetype:generate -DgroupId=in.nimbo  -DartifactId=core  
+mvn archetype:generate -DgroupId=in.nimbo  -DartifactId=service  
+mvn archetype:generate -DgroupId=in.nimbo  -DartifactId=webapp  
 ```  
 
 After that, Maven will generate three submodules and modify for us the parent’s pom.xml file by adding some tags:
@@ -44,8 +44,8 @@ After all, if we wish to share all the configuration with our submodules, in the
 
 ```xml
 <parent>
-    <groupId>org.baeldung</groupId>
-    <artifactId>parent-project</artifactId>
+    <groupId>in.nimbo</groupId>
+    <artifactId>search-engine</artifactId>
     <version>1.0-SNAPSHOT</version>
 </parent>
 ```
