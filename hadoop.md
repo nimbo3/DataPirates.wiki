@@ -18,3 +18,5 @@ https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-
 https://www.tutorialspoint.com/hadoop/hadoop_enviornment_setup.htm
 
 https://linuxconfig.org/how-to-install-hadoop-on-ubuntu-18-04-bionic-beaver-linux
+
+[hadoop bundled dependencies]( https://cwiki.apache.org/confluence/display/HADOOP/Bundled+dependencies)
