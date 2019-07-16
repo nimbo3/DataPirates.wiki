@@ -1,0 +1,1 @@
+[Nano basics](https://wiki.gentoo.org/wiki/Nano/Basics_Guide)
