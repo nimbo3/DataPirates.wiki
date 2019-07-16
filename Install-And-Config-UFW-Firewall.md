@@ -34,10 +34,11 @@ or
 sudo ufw allow 22/tcp
 ```
 
-### Enable / Disable
+### Enable / Disable / Reload
 ```
 sudo ufw enable
 sudo ufw disable
+sudo ufw realod
 ```
 
 ### List all the profiles provided by installed packages:
