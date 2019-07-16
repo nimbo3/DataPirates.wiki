@@ -9,6 +9,8 @@ export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
 export PATH = $PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 ```
 
+`hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.2.0.jar  wordcount input output`
+
 
 https://www.tutorialspoint.com/hadoop/hadoop_enviornment_setup.htm
 
