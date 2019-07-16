@@ -1,0 +1,15 @@
+```
+export HADOOP_HOME="usr/local/hadoop"
+export HADOOP_INSTALL=$HADOOP_HOME
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_COMMON_HOME=$HADOOP_HOME
+export HADOOP_HDFS_HOME=$HADOOP_HOME
+export HADOOP_YARN_HOME=$HADOOP_HOME
+export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
+export PATH = $PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
+```
+
+
+https://www.tutorialspoint.com/hadoop/hadoop_enviornment_setup.htm
+
+https://linuxconfig.org/how-to-install-hadoop-on-ubuntu-18-04-bionic-beaver-linux
