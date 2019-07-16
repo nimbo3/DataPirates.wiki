@@ -1,3 +1,8 @@
+### just type the below command in terminal :)
+```
+ethtool eth0 | grep -i speed
+```
+
 ### One both machines run:
 ```
 sudo apt-get install iperf
