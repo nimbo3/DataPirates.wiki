@@ -20,3 +20,40 @@ then go to `/etc/default/ufw` and change it to :
 ```
 IPV6=yes
 ```
+### Check default configuration
+Please note that all the incoming connections will be denied by default while the outgoing connections will be allowed. To check the default configuration, you can use the following command:
+```
+sudo ufw show raw
+```
+### Allow connections to SSH
+```
+sudo ufw allow ssh
+```
+or
+```
+sudo ufw allow 22/tcp
+```
+
+### Enable / Disable
+```
+sudo ufw enable
+sudo ufw disable
+```
+
+### List all the profiles provided by installed packages:
+```
+ufw app list
+```
+Allow app by name :
+```
+ufw allow "Apache Full"
+```
+Allow by Port And Connection type:
+```
+sudo ufw allow 80/tcp
+sudo ufw delete allow 443
+```
+See the full status of UFW :
+```
+ufw status verbose
+```
