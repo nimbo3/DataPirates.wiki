@@ -9,8 +9,7 @@ export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
 export HADOOP_OPTS="-Djava.library.path=$HADOOP_INSTALL/lib"
 export PATH = $PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin  
 
-#this part is for defining HDFS-nameNode-user  
-
+#this part is for defining HDFS-nameNode-user
 export HDFS_NAMENODE_USER="root"
 export HDFS_DATANODE_USER="root"
 export HDFS_SECONDARYNAMENODE_USER="root"
