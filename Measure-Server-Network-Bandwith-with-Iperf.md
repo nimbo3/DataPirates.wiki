@@ -21,3 +21,6 @@ TCP window size: 16.0 KByte (default)
 [  3]  0.0-10.0 sec  1.04 GBytes    893 Mbits/sec
 ```
 Of course, if you're running a firewall on the server machine, you'll need to allow connections on port 5001 or change the port with the -p flag.
+
+* Use `-u` for start Client And Server for UDP rather than TCP
+* seconds to transmit  (default 10 secs) : `-t 30`
