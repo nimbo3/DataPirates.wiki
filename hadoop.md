@@ -12,6 +12,8 @@ export PATH = $PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 `hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.2.0.jar  wordcount input output`
 
 
+https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-16-04
+
 https://www.tutorialspoint.com/hadoop/hadoop_enviornment_setup.htm
 
 https://linuxconfig.org/how-to-install-hadoop-on-ubuntu-18-04-bionic-beaver-linux
