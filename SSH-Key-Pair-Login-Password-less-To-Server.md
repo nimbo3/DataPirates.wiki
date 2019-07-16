@@ -5,6 +5,8 @@ ls -l ~/.ssh/id_*.pub
 If there are existing keys, you can either use those and skip the next step or backup up the old keys and generate new ones.
 ```
 ssh-keygen -t rsa -b 4096 -C "your_email@domain.com"
+//edited by AlirezaAsadi2018(do the following too):
+cat /home/{your_user}/.ssh/id_rsa.pub >> .ssh/authorized_keys
 ```
 * -t rsa : public-key cryptosystems
 * -b 4096 : 4096 bits SSH key pair
