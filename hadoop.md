@@ -20,3 +20,7 @@ https://www.tutorialspoint.com/hadoop/hadoop_enviornment_setup.htm
 https://linuxconfig.org/how-to-install-hadoop-on-ubuntu-18-04-bionic-beaver-linux
 
 [hadoop bundled dependencies]( https://cwiki.apache.org/confluence/display/HADOOP/Bundled+dependencies)
+
+[toread fully distributed](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/ClusterSetup.html)
+
+[toread psudo distri mode](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html)
