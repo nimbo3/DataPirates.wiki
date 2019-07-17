@@ -53,6 +53,23 @@ Host hadoop-worker-03-server-ip
 ```
 
 
+### Set ssh port for Hadoop And Hbase
+
+In hadoop-env.sh there is the HADOOP_SSH_OPTS environment variable. I'm not really sure what it does, but you are welcome to try and set a port like so.
+```
+export HADOOP_SSH_OPTS="-p <num>"
+```
+Also not sure about this one, but in hbase-env.sh
+```
+export HBASE_SSH_OPTS="-p <num>"
+```
+Once done setting all the configs, restart the Hadoop services
+```
+stop-all.sh
+start-all.sh
+```
+
+
 https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-16-04
 
 https://www.tutorialspoint.com/hadoop/hadoop_enviornment_setup.htm
