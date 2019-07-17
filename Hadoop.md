@@ -39,7 +39,7 @@ export PATH=$PATH:$JAVA_HOME/bin:$JAVA_HOME/db/bin:$JAVA_HOME/jre/bin:$HADOOP_HO
 
 ### In /usr/local/hadoop/etc/hadoop/hadoop-env.sh
 ```
-export JAVA_HOME=$(readlink -f /usr/bin/java | sed "s:bin/java::")
+export JAVA_HOME=$"/usr/lib/jvm/jdk1.8.0_211"
 export HDFS_NAMENODE_USER="hadoop"
 export HDFS_DATANODE_USER="hadoop"
 export HDFS_SECONDARYNAMENODE_USER="hadoop"
