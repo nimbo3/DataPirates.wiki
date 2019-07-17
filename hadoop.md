@@ -20,6 +20,9 @@ export YARN_NODEMANAGER_USER="root"
 `hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.2.0.jar  wordcount input output`
 
 
+export JAVA_HOME=$(readlink -f /usr/bin/java | sed "s:bin/java::")
+
+
 https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-16-04
 
 https://www.tutorialspoint.com/hadoop/hadoop_enviornment_setup.htm
