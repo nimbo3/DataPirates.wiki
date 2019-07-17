@@ -39,7 +39,7 @@ export PATH=$PATH:$JAVA_HOME/bin:$JAVA_HOME/db/bin:$JAVA_HOME/jre/bin:$HADOOP_HO
 
 ### In /usr/local/hadoop/etc/hadoop/hadoop-env.sh
 ```
-export JAVA_HOME=$(readlink -f /usr/bin/java | sed "s:bin/java::") or the simple directory is enough
+export JAVA_HOME=$(readlink -f /usr/bin/java | sed "s:bin/java::")
 export HDFS_NAMENODE_USER="hadoop"
 export HDFS_DATANODE_USER="hadoop"
 export HDFS_SECONDARYNAMENODE_USER="hadoop"
@@ -47,6 +47,9 @@ export YARN_RESOURCEMANAGER_USER="hadoop"
 export YARN_NODEMANAGER_USER="hadoop"
 ```
  **WARNING:You must source .bashrc and hadoop-env.sh after changing them**
+### Initial Configuration for Each Node
+
+
 
 On hadoop-master, you should set up the ssh configuration to include each of the hostnames of the related nodes. Open the configuration file for editing, using nano:
 
