@@ -18,7 +18,7 @@ then with chown grant access to hadoop folder for hadoop user :
 ```
 chown -R hadoop:hadoop /usr/local/hadoop
 ```
-
+**very important: From now on change user to hadoop with `su hadoop`**
 ### In .bashrc :
 change `/usr/lib/jvm/jdk1.8.0_211` to Your Java Home Directory
 ```
