@@ -17,17 +17,17 @@ export PATH=$PATH:$JAVA_HOME/bin:$JAVA_HOME/db/bin:$JAVA_HOME/jre/bin:$HADOOP_HO
 
 ### In /usr/local/hadoop/etc/hadoop/hadoop-env.sh
 ```
+export JAVA_HOME=$(readlink -f /usr/bin/java | sed "s:bin/java::") or the simple directory is enough
 export HDFS_NAMENODE_USER="hadoop"
 export HDFS_DATANODE_USER="hadoop"
 export HDFS_SECONDARYNAMENODE_USER="hadoop"
 export YARN_RESOURCEMANAGER_USER="hadoop"
 export YARN_NODEMANAGER_USER="hadoop"
 ```
+**You must source .bashrc and hadoop-env.sh after changing them**
 
-`hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.2.0.jar  wordcount input output`
 
 
-export JAVA_HOME=$(readlink -f /usr/bin/java | sed "s:bin/java::")
 
 
 https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-16-04
