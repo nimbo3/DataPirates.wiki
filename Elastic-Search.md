@@ -22,10 +22,6 @@ Save the repository definition to /etc/apt/sources.list.d/elastic-7.x.list:
 
 `sudo apt-get update && sudo apt-get install elasticsearch`
 
-Run
-
-`sudo apt-get update && sudo apt-get install elasticsearch`
-
 ## Useful links
 https://www.elastic.co/guide/en/elasticsearch/reference/7.2/deb.html#deb-repo
 https://www.elastic.co/guide/en/elasticsearch/reference/7.x/modules-discovery-bootstrap-cluster.html
