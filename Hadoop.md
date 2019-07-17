@@ -1,3 +1,20 @@
+### Change DNS Servers To Config Without Ip
+append this to /etc/hosts
+```
+server-ip name
+```
+
+### Download
+[releases](http://hadoop.apache.org/releases.html)
+Download With `wget` and extract with `tar xvf`  
+then `mv folder /usr/local/hadoop`
+
+### Create User For Hadoop
+```
+adduser hadoop
+usermod -aG sudo hadoop
+```
+
 ### In .bashrc :
 ```
 export J2SDKDIR="/usr/lib/jvm/jdk1.8.0_211"
