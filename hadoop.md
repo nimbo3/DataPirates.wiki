@@ -24,7 +24,7 @@ export HDFS_SECONDARYNAMENODE_USER="hadoop"
 export YARN_RESOURCEMANAGER_USER="hadoop"
 export YARN_NODEMANAGER_USER="hadoop"
 ```
-**You must source .bashrc and hadoop-env.sh after changing them**
+**  WARNING:You must source .bashrc and hadoop-env.sh after changing them**
 
 
 
