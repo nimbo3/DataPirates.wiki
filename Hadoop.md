@@ -47,9 +47,19 @@ export YARN_RESOURCEMANAGER_USER="hadoop"
 export YARN_NODEMANAGER_USER="hadoop"
 ```
  **WARNING:You must source .bashrc and hadoop-env.sh after changing them**
-### Initial Configuration for Each Node
+## Initial Configuration for Each Node
+### In `etc/hadoop/core-site.xml`
+```
+<configuration>
+    <property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://server-ip:9000</value>
+    </property>
+</configuration>
+```
+If you are using a firewall, you’ll need to open port 9000.
 
-
+### In `
 
 On hadoop-master, you should set up the ssh configuration to include each of the hostnames of the related nodes. Open the configuration file for editing, using nano:
 
