@@ -5,7 +5,7 @@ export J2REDIR="/usr/lib/jvm/jdk1.8.0_211/jre"
 export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
 export DERBY_HOME="/usr/lib/jvm/jdk1.8.0_211/db"
 export HADOOP_HOME="/usr/local/hadoop"
-export HADOOP_INSTALL=$HADOOP_HOME
+export HADOOP_INSTALL=$HADOOP_HOMEsudo ./sbin/start-dfs.sh
 export HADOOP_MAPRED_HOME=$HADOOP_HOME
 export HADOOP_COMMON_HOME=$HADOOP_HOME
 export HADOOP_HDFS_HOME=$HADOOP_HOME
@@ -24,7 +24,7 @@ export HDFS_SECONDARYNAMENODE_USER="hadoop"
 export YARN_RESOURCEMANAGER_USER="hadoop"
 export YARN_NODEMANAGER_USER="hadoop"
 ```
- ** WARNING:You must source .bashrc and hadoop-env.sh after changing them**
+ **WARNING:You must source .bashrc and hadoop-env.sh after changing them**
 
 On hadoop-master, you should set up the ssh configuration to include each of the hostnames of the related nodes. Open the configuration file for editing, using nano:
 
