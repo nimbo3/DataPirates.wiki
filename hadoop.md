@@ -26,8 +26,31 @@ export YARN_NODEMANAGER_USER="hadoop"
 ```
 **  WARNING:You must source .bashrc and hadoop-env.sh after changing them**
 
+On hadoop-master, you should set up the ssh configuration to include each of the hostnames of the related nodes. Open the configuration file for editing, using nano:
 
+nano ~/.ssh/config
+You should modify the file to look like the following, with relevant IPs and usernames added.
+```
+Host hadoop-master-server-ip
+    HostName hadoop-example-node-server-ip
+    User sammy
+    IdentityFile ~/.ssh/id_rsa
 
+Host hadoop-worker-01-server-ip
+    HostName hadoop-worker-01-server-ip
+    User sammy
+    IdentityFile ~/.ssh/id_rsa
+
+Host hadoop-worker-02-server-ip
+    HostName hadoop-worker-02-server-ip
+    User sammy
+    IdentityFile ~/.ssh/id_rsa
+
+Host hadoop-worker-03-server-ip
+    HostName hadoop-worker-03-server-ip
+    User sammy
+    IdentityFile ~/.ssh/id_rsa
+```
 
 
 https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-16-04
