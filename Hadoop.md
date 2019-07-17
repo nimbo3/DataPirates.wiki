@@ -60,14 +60,16 @@ export YARN_NODEMANAGER_USER="hadoop"
 If you are using a firewall, you’ll need to open port 9000.
 
 ### Set Up SSH for Each Node ((LATER))
+##  Configure the Master Node ((LATER))
 
+##  Configure the Worker Nodes
 ### In `etc/hadoop/hdfs-site.xml`
 ```
 
 <configuration>
     <property>
         <name>dfs.replication</name>
-        <value>3</value>
+        <value>2</value>
     </property>
     <property>
         <name>dfs.data.dir</name>
