@@ -21,11 +21,6 @@ export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
       <name>hbase.rootdir</name>
       <value>hdfs://localhost:8030/hbase</value>
    </property>
-	
-   <property>
-      <name>hbase.zookeeper.property.dataDir</name>
-      <value>/home/hadoop/zookeeper</value>
-   </property>
    
    <property>
      <name>hbase.cluster.distributed</name>
@@ -36,3 +31,8 @@ export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
 
 ### regionservers
 put ip's of all your slaves in this file
+
+### Grant Access For Hadoop User
+```
+chown -R hadoop:hadoop /usr/local/Hbase/
+```
