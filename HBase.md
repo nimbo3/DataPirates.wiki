@@ -1,3 +1,35 @@
-### Install
+## Install
 Download the last stable version from [Link](http://apache.mirror.gtcomm.net/hbase/stable/)  
-Extract And Move To /usr/local/HBase/
+Extract And Move To /usr/local/Hbase/
+
+## Configs
+### .profile
+```
+export HBASE_HOME=/usr/local/Hbase
+export PATH=$PATH:$HBASE_HOME/bin
+```
+Then `source ~/.profile`  
+### hbase-env.sh
+```
+export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
+```
+
+### hbase-site.xml
+```
+<configuration>
+   <property>
+      <name>hbase.rootdir</name>
+      <value>hdfs://localhost:8030/hbase</value>
+   </property>
+	
+   <property>
+      <name>hbase.zookeeper.property.dataDir</name>
+      <value>/home/hadoop/zookeeper</value>
+   </property>
+   
+   <property>
+     <name>hbase.cluster.distributed</name>
+     <value>true</value>
+   </property>
+</configuration>
+```
