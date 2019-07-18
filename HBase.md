@@ -3,7 +3,7 @@ Download the last stable version from [Link](http://apache.mirror.gtcomm.net/hba
 Extract And Move To /usr/local/Hbase/
 
 ## Configs
-### .profile
+### .bashrc
 ```
 export HBASE_HOME=/usr/local/Hbase
 export PATH=$PATH:$HBASE_HOME/bin
