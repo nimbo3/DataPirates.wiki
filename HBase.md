@@ -8,7 +8,7 @@ Extract And Move To /usr/local/Hbase/
 export HBASE_HOME=/usr/local/Hbase
 export PATH=$PATH:$HBASE_HOME/bin
 ```
-Then `source ~/.profile`  
+Then `source ~/.bashrc`  
 ### hbase-env.sh
 ```
 export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
