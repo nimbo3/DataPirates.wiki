@@ -33,3 +33,6 @@ export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
    </property>
 </configuration>
 ```
+
+### regionservers
+put ip's of all your slaves in this file
