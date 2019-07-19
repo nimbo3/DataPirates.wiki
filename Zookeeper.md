@@ -33,4 +33,10 @@ and write server id that mentioned before in `zoo.cfg`
 Server :
 ```
 zkServer.sh start
+zkServer.sh stop
+```
+  
+Clients :
+```
+zkCli.sh -server master:2181
 ```
