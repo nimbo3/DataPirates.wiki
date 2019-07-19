@@ -27,3 +27,10 @@ server.3=your_zookeeper_node_3:2888:3888
 nano /data/zookeeper/myid
 ```
 and write server id that mentioned before in `zoo.cfg`
+
+
+## Start
+Server :
+```
+zkServer.sh start
+```
