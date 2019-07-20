@@ -48,14 +48,70 @@ export YARN_NODEMANAGER_USER="hadoop"
 ```
  **WARNING:You must source .bashrc and hadoop-env.sh after changing them**
 ## Initial Configuration for Each Node
-### In `etc/hadoop/core-site.xml`
+### In `core-site.xml`
 ```
 <configuration>
     <property>
         <name>fs.defaultFS</name>
-        <value>hdfs://server-ip:9000</value>
+        <value>hdfs://master:9000</value>
     </property>
 </configuration>
+```
+
+### In `hdfs-site.xml`
+```
+<configuration>
+        <property>
+                <name>dfs.replication</name>
+                <value>2</value>
+        </property>
+        <property>
+                <name>dfs.namenode.name.dir</name>
+                <value>file:///usr/local/hadoop/hdfs/data</value>
+        </property>
+        <property>
+                <name>dfs.permission</name>
+                <value>false</value>
+        </property>
+</configuration>
+```
+
+### In `mapred-site.xml`
+```
+<configuration>
+    <property>
+        <name>mapreduce.jobtracker.address</name>
+        <value>master:54311</value>
+    </property>
+    <property>
+        <name>mapreduce.framework.name</name>
+        <value>yarn</value>
+    </property>
+</configuration>
+```
+
+### In `yarn-site.xml`
+```
+<configuration>
+
+    <property>
+        <name>yarn.nodemanager.aux-services</name>
+        <value>mapreduce_shuffle</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.aux-services.mapreduce.shuffle.class</name>
+        <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.hostname</name>
+        <value>master</value>
+    </property>
+</configuration>
+```
+
+### Format HDFS Data 
+```
+hadoop namenode -format
 ```
 If you are using a firewall, you’ll need to open port 9000.
 
