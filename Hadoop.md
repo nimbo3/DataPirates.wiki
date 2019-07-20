@@ -1,3 +1,6 @@
+
+**NOTE: Hadoop compatible version is 2.7.7**  
+
 ### Change DNS Servers To Config Without Ip
 append this to /etc/hosts
 ```
@@ -9,7 +12,16 @@ server-ip name
 adduser hadoop
 usermod -aG sudo hadoop
 ```
-
+### Modify /etc/hosts file
+for example this is for master node:
+```
+127.0.0.1 localhost.localdomain localhost
+master-ip server.domain.com server
+slave1-ip slave1
+slave2-ip slave2
+slave3-ip slave3
+master-ip master
+```
 ### Download
 [releases](http://hadoop.apache.org/releases.html)
 Download With `wget` and extract with `tar xvf`  
@@ -114,41 +126,75 @@ export YARN_NODEMANAGER_USER="hadoop"
 ```
 hadoop namenode -format
 ```
-If you are using a firewall, you’ll need to open port 9000.
+**If you are using a firewall, you’ll need to open port 9000, 54311, 50070(monitoring hadoop hdfs), 8088(monitoring yarn).**
 
-### Set Up SSH for Each Node ((LATER))
-##  Configure the Master Node ((LATER))
-
-##  Configure the Worker Nodes
-
-
-On hadoop-master, you should set up the ssh configuration to include each of the hostnames of the related nodes. Open the configuration file for editing, using nano:
-
+### Set Up SSH for Each Node:
+do this for each node;
+**Before doing `su hadoop` and make sure it is hadoop@server**
+Do the following:
+```
+ssh-keygen -p ""
+```
+check if the key is generated:
+```
+cat ~/.ssh/id_rsa.pub
+```
+copy this key.  
+Go to all other nodes and run `nano ~/.ssh/authorized_keys` and copy the ssh key there.
+You can also copy ssh using this:
+```
+ssh-copy-id hadoop@hostname.example.com
+```
+On master open this file:
+```
 nano ~/.ssh/config
-You should modify the file to look like the following, with relevant IPs and usernames added.
 ```
-Host hadoop-master-server-ip
-    HostName hadoop-example-node-server-ip
-    User sammy
+and write these:
+```
+Host master
+    HostName [hostname]
+    User hadoop
     IdentityFile ~/.ssh/id_rsa
 
-Host hadoop-worker-01-server-ip
-    HostName hadoop-worker-01-server-ip
-    User sammy
+Host slave1
+    HostName [hostname]
+    User hadoop
     IdentityFile ~/.ssh/id_rsa
 
-Host hadoop-worker-02-server-ip
-    HostName hadoop-worker-02-server-ip
-    User sammy
+Host slave2
+    HostName [hostname]
+    User hadoop
     IdentityFile ~/.ssh/id_rsa
 
-Host hadoop-worker-03-server-ip
-    HostName hadoop-worker-03-server-ip
-    User sammy
+Host slave3
+    HostName [hostname]
+    User hadoop
     IdentityFile ~/.ssh/id_rsa
 ```
+##  Configure the Master Node:
+DO like others.
 
-
+##  Configure the slaves and masters:
+As master node:
+```
+nano $HADOOP_HOME/etc/hadoop/slaves
+```
+Write:
+```
+localhost
+hadoop-worker-01-server-ip
+hadoop-worker-02-server-ip
+hadoop-worker-03-server-ip
+```
+and:
+```
+nano $HADOOP_HOME/etc/hadoop/masters
+```
+Write:
+```
+master
+```
+**NOTE:Write `masters` for all nodes.**
 ### Set SSH port for Hadoop And Hbase
 
 In hadoop-env.sh there is the HADOOP_SSH_OPTS environment variable. I'm not really sure what it does, but you are welcome to try and set a port like so.
@@ -159,13 +205,18 @@ Also not sure about this one, but in hbase-env.sh
 ```
 export HBASE_SSH_OPTS="-p <num>"
 ```
-Once done setting all the configs, restart the Hadoop services
+Once done setting all the configs, restart the Hadoop services([Alireza]: Don't use these. They are deprecated.)
 ```
 stop-all.sh
 start-all.sh
 ```
-
-
+[Alireza]: Use these instead:
+```
+start-dfs.sh
+start-yarn.sh
+stop-dfs.sh
+stop-yarn.sh
+```
 [first and the best](https://www.digitalocean.com/community/tutorials/how-to-spin-up-a-hadoop-cluster-with-digitalocean-droplets)
 
 https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-16-04
