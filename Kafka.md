@@ -13,7 +13,7 @@ mv kafka_2.11-2.3.0/ /usr/local/kafka
 
 ### Configuration
 go inside extracted kafka folder
-add or change below configuration in `config/server.properties`:
+add or change below configuration in `config/server.properties` on each server:
 ```
 # The id of the broker. This must be set to a unique integer for each broker.
 broker.id=<id> 
@@ -26,7 +26,7 @@ log.dirs=/tmp/kafka-logs
 zookeeper.connect=<ip>:2181,<ip>:2181,<ip>:2181
 zookeeper.connection.timeout.ms=6000
 ```
-and also add or uncomment below configuration if needed in `config/server.properties`:
+and also add or uncomment below configuration if needed in `config/server.properties` on each instance:
 ```
 advertised.listeners = PLAINTEXT://<my.public.ip>:9092
 listeners = PLAINTEXT://0.0.0.0:9092
