@@ -120,20 +120,6 @@ If you are using a firewall, you’ll need to open port 9000.
 ##  Configure the Master Node ((LATER))
 
 ##  Configure the Worker Nodes
-### In `etc/hadoop/hdfs-site.xml`
-```
-
-<configuration>
-    <property>
-        <name>dfs.replication</name>
-        <value>2</value>
-    </property>
-    <property>
-        <name>dfs.data.dir</name>
-        <value>file:///usr/local/hadoop/hdfs/data</value>
-    </property>
-</configuration>
-```
 
 
 On hadoop-master, you should set up the ssh configuration to include each of the hostnames of the related nodes. Open the configuration file for editing, using nano:
@@ -163,7 +149,7 @@ Host hadoop-worker-03-server-ip
 ```
 
 
-### Set ssh port for Hadoop And Hbase
+### Set SSH port for Hadoop And Hbase
 
 In hadoop-env.sh there is the HADOOP_SSH_OPTS environment variable. I'm not really sure what it does, but you are welcome to try and set a port like so.
 ```
