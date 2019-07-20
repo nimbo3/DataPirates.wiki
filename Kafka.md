@@ -1,5 +1,5 @@
 ### Prerequisites
-to follow along, you will need 
+to follow along, you will need: 
 * Java installed on your system (preferably Java 8)
 * zookeeper cluster running on servers
 
