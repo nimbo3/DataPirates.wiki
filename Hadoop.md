@@ -19,7 +19,7 @@ then with chown grant access to hadoop folder for hadoop user :
 chown -R hadoop:hadoop /usr/local/hadoop
 ```
 **very important: From now on change user to hadoop with `su hadoop`**
-### In .bashrc :
+### In `.bashrc`
 change `/usr/lib/jvm/jdk1.8.0_211` to Your Java Home Directory
 ```
 export J2SDKDIR="/usr/lib/jvm/jdk1.8.0_211"
@@ -37,15 +37,6 @@ export HADOOP_OPTS="-Djava.library.path=$HADOOP_INSTALL/lib"
 export PATH=$PATH:$JAVA_HOME/bin:$JAVA_HOME/db/bin:$JAVA_HOME/jre/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 ```
 
-### In /usr/local/hadoop/etc/hadoop/hadoop-env.sh
-```
-export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
-export HDFS_NAMENODE_USER="hadoop"
-export HDFS_DATANODE_USER="hadoop"
-export HDFS_SECONDARYNAMENODE_USER="hadoop"
-export YARN_RESOURCEMANAGER_USER="hadoop"
-export YARN_NODEMANAGER_USER="hadoop"
-```
  **WARNING:You must source .bashrc and hadoop-env.sh after changing them**
 ## Initial Configuration for Each Node
 ### In `core-site.xml`
@@ -56,6 +47,16 @@ export YARN_NODEMANAGER_USER="hadoop"
         <value>hdfs://master:9000</value>
     </property>
 </configuration>
+```
+
+### In `hadoop-env.sh`
+```
+export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
+export HDFS_NAMENODE_USER="hadoop"
+export HDFS_DATANODE_USER="hadoop"
+export HDFS_SECONDARYNAMENODE_USER="hadoop"
+export YARN_RESOURCEMANAGER_USER="hadoop"
+export YARN_NODEMANAGER_USER="hadoop"
 ```
 
 ### In `hdfs-site.xml`
