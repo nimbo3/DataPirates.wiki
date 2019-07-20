@@ -123,6 +123,8 @@ start-all.sh
 ```
 
 
+[first and the best](https://www.digitalocean.com/community/tutorials/how-to-spin-up-a-hadoop-cluster-with-digitalocean-droplets)
+
 https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-16-04
 
 https://www.tutorialspoint.com/hadoop/hadoop_enviornment_setup.htm
