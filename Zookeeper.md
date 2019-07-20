@@ -2,6 +2,7 @@
 Last Stable Version : [Link](http://apache.forthnet.gr/zookeeper/stable/)
 
 ## Configs
+after downloading and extracting the stable version on each server, do the following configuration on each one.
 ### Create Directories
 ```
 mkdir /data/zookeeper
@@ -30,13 +31,9 @@ and write server id that mentioned before in `zoo.cfg`
 
 
 ## Start
-Server :
+on each Server :
 ```
 zkServer.sh start
 zkServer.sh stop
 ```
   
-Clients :
-```
-zkCli.sh -server master:2181
-```
