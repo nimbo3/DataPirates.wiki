@@ -1,11 +1,11 @@
 ## Install
 Download the last stable version from [Link](http://apache.mirror.gtcomm.net/hbase/stable/)  
-Extract And Move To /usr/local/Hbase/
+Extract And Move To /usr/local/hbase/
 
 ## Configs
 ### .bashrc
 ```
-export HBASE_HOME=/usr/local/Hbase
+export HBASE_HOME=/usr/local/hbase
 export PATH=$PATH:$HBASE_HOME/bin
 ```
 Then `source ~/.bashrc`  
@@ -34,7 +34,7 @@ put ip's of all your slaves in this file
 
 ### Grant Access For Hadoop User
 ```
-chown -R hadoop:hadoop /usr/local/Hbase/
+chown -R hadoop:hadoop /usr/local/hbase/
 ```
 
 ### Change SSH Default Port `hbase-env.sh`
