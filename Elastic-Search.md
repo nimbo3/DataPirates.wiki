@@ -7,9 +7,13 @@ Download elasticsearch from [elastic](https://artifacts.elastic.co/downloads/ela
 ## Config
 
 cluster.name: CLUSTER_NAME
+
 node.name: node-1
+
 network.host: 0.0.0.0
+
 discovery.seed_hosts: ["127.0.0.1", "server(1)-ip", "server(2)-ip", ..., "server(n)-ip"]
+
 cluster.initial_master_nodes: ["node-1", "node-2", ..., "node-n"]
 
 
