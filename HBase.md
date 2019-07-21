@@ -15,6 +15,10 @@ Then `source ~/.bashrc`
 ```
 export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
 ```
+** Tell HBase whether it should manage it's own instance of Zookeeper or not. `hbase-env.sh` **
+```
+export HBASE_MANAGES_ZK=false
+```
 
 ### hbase-site.xml
 ```
@@ -38,10 +42,6 @@ export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
 
 put ip's of all your slaves in this file
 
-###  Tell HBase whether it should manage it's own instance of Zookeeper or not. `hbase-env.sh`
-```
-export HBASE_MANAGES_ZK=false
-```
 ### Grant Access For Hadoop User
 ```
 chown -R hadoop:hadoop /usr/local/hbase/
