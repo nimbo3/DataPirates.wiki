@@ -6,6 +6,8 @@ Download elasticsearch from [elastic](https://artifacts.elastic.co/downloads/ela
 
 ## Config
 
+change config/elasticsearch.yml to this settings.
+
 `cluster.name: CLUSTER_NAME`
 
 `node.name: node-1`
