@@ -1,5 +1,7 @@
+**NOTE: Hbase compatible version is 1.2.4**  
+
 ## Install
-Download the last stable version from [Link](http://apache.mirror.gtcomm.net/hbase/stable/)  
+Download the 1.2.4 version from [Link](https://archive.apache.org/dist/hbase/1.2.4/hbase-1.2.4-bin.tar.gz)  
 Extract And Move To /usr/local/hbase/
 
 ## Configs
@@ -17,21 +19,29 @@ export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
 ### hbase-site.xml
 ```
 <configuration>
-   <property>
-      <name>hbase.rootdir</name>
-      <value>hdfs://localhost:8030/hbase</value>
-   </property>
-   
-   <property>
-     <name>hbase.cluster.distributed</name>
-     <value>true</value>
-   </property>
+        <property>
+                <name>hbase.zookeeper.quorum</name>
+                <value>master,slave1,slave2,slave3</value>
+        </property>
+        <property>
+                <name>hbase.rootdir</name>
+                <value>hdfs://master:9000/hbase</value>
+        </property>
+        <property>
+                <name>hbase.cluster.distributed</name>
+                <value>true</value>
+        </property>
 </configuration>
 ```
 
 ### regionservers
+
 put ip's of all your slaves in this file
 
+###  Tell HBase whether it should manage it's own instance of Zookeeper or not. `hbase-env.sh`
+```
+export HBASE_MANAGES_ZK=false
+```
 ### Grant Access For Hadoop User
 ```
 chown -R hadoop:hadoop /usr/local/hbase/
