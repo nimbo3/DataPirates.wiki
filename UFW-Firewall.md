@@ -58,3 +58,8 @@ See the full status of UFW :
 ```
 ufw status verbose
 ```
+
+allow ip and port 
+```
+ufw allow from ip to any port port
+```
