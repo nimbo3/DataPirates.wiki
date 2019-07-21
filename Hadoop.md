@@ -1,5 +1,6 @@
 
 **NOTE: Hadoop compatible version is 2.7.7**  
+**NOTE: Hbase compatible version is 1.2.4**  
 
 ### Change DNS Servers To Config Without Ip
 append this to /etc/hosts
