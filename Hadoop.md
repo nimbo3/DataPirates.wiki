@@ -218,16 +218,8 @@ start-yarn.sh
 stop-dfs.sh
 stop-yarn.sh
 ```
-[first and the best](https://www.digitalocean.com/community/tutorials/how-to-spin-up-a-hadoop-cluster-with-digitalocean-droplets)
-
-https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-16-04
-
-https://www.tutorialspoint.com/hadoop/hadoop_enviornment_setup.htm
+[first and the best and this is for ubuntu 16.04](https://www.digitalocean.com/community/tutorials/how-to-spin-up-a-hadoop-cluster-with-digitalocean-droplets)
 
 https://linuxconfig.org/how-to-install-hadoop-on-ubuntu-18-04-bionic-beaver-linux
 
 [hadoop bundled dependencies]( https://cwiki.apache.org/confluence/display/HADOOP/Bundled+dependencies)
-
-[toread fully distributed](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/ClusterSetup.html)
-
-[toread psudo distri mode](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html)
