@@ -37,7 +37,7 @@ put ip's of all your slaves in this file
 chown -R hadoop:hadoop /usr/local/Hbase/
 ```
 
-### Change SSH Default Port 
+### Change SSH Default Port `hbase-env.sh`
 ```
 export HBASE_SSH_OPTS="-p <num>"
 ```
