@@ -48,3 +48,6 @@ java -javaagent:jmx_prometheus_javaagent-0.12.0.jar=9070:config.yaml -jar your_j
 ```
 `9070 : port`
 
+```
+nohup java -javaagent:jmx_prometheus_javaagent-0.12.0.jar=9070:config.yaml -jar crawler-1.0-SNAPSHOT.jar &
+```
