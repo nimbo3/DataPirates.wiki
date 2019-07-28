@@ -25,3 +25,26 @@ scrape_configs:
 https://www.digitalocean.com/community/tutorials/how-to-install-prometheus-on-ubuntu-16-04
 
 then https://grafana.com/docs/installation/debian/
+
+
+
+
+## JMX Exporter
+[Download Link](https://github.com/prometheus/jmx_exporter)
+### config.yaml
+```
+---
+hostPort: localhost:5555
+username: 
+password: 
+
+rules:
+- pattern: ".*"
+```
+
+### Run with :
+```
+java -javaagent:jmx_prometheus_javaagent-0.12.0.jar=9070:config.yaml -jar your_jar_file.jar 
+```
+`9070 : port`
+
