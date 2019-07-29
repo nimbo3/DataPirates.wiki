@@ -16,6 +16,7 @@ Now add entries of master and slaves in hosts file.
 <MASTER-IP> master
 <SLAVE01-IP> slave1
 <SLAVE02-IP> slave2
+<SLAVE02-IP> slave3
 ```
 
 ## Configure SSH (only master)
@@ -32,6 +33,7 @@ Check by SSH to all the slaves
 ```
 $ ssh slave1
 $ ssh slave2
+$ ssh slave3
 ```
 # Install
 
@@ -60,9 +62,9 @@ $ sudo vim slaves
 ```
 And add the following entries.
 ```
-master
 slave1
 slave2
+slave3
 ```
 
 # Start Spark Cluster
