@@ -34,17 +34,7 @@ $ ssh slave1
 $ ssh slave2
 ```
 # Install
-## Set up the environment for Spark
-Edit bashrc file.
-```
-$ sudo vim ~/.bashrc
-```
-Add `export PATH = $PATH:/usr/local/spark/bin` at the end of it.
 
-Then use the following command for sourcing the ~/.bashrc file.
-```
-$ source ~/.bashrc
-```
 ## Spark Master Configuration
 Do the following procedures only in master.
 ### Edit spark-env.sh
