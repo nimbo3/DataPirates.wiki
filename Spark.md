@@ -6,7 +6,7 @@ Download and extract [Spark](https://spark.apache.org/downloads.html) in path yo
 
 # Prerequisites
 
-##Add entries in hosts file (master and slaves)
+## Add entries in hosts file (master and slaves)
 Edit hosts file.
 ```
 $ sudo vim /etc/hosts
