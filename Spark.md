@@ -55,7 +55,9 @@ export SPARK_MASTER_HOST='<MASTER-IP>'
 export JAVA_HOME=<Path_of_JAVA_installation>
 ```
 note: you need to set java home in slaves too.
-###Add Workers
+
+### Add Workers
+
 Edit the configuration file slaves in (/usr/local/spark/conf).
 ```
 $ sudo vim slaves
