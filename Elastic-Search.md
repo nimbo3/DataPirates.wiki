@@ -27,3 +27,48 @@ change config/elasticsearch.yml to this settings.
 ## Useful links
 https://www.elastic.co/guide/en/elasticsearch/reference/7.2/deb.html#deb-repo
 https://www.elastic.co/guide/en/elasticsearch/reference/7.x/modules-discovery-bootstrap-cluster.html
+
+
+```
+PUT /sites
+{
+  "settings": {
+    "index" : {
+            "number_of_shards" : 3, 
+            "number_of_replicas" : 2 
+    },
+    "analysis": {
+      "filter": {
+        "english_stop": {
+          "type":       "stop",
+          "stopwords":  "_english_" 
+        },
+        "english_keywords": {
+          "type":       "keyword_marker",
+          "keywords":   ["example"] 
+        },
+        "english_stemmer": {
+          "type":       "stemmer",
+          "language":   "english"
+        },
+        "english_possessive_stemmer": {
+          "type":       "stemmer",
+          "language":   "possessive_english"
+        }
+      },
+      "analyzer": {
+        "rebuilt_english": {
+          "tokenizer":  "standard",
+          "filter": [
+            "english_possessive_stemmer",
+            "lowercase",
+            "english_stop",
+            "english_keywords",
+            "english_stemmer"
+          ]
+        }
+      }
+    }
+  }
+}
+```
