@@ -34,7 +34,7 @@ PUT /sites
 {
   "settings": {
     "index" : {
-            "number_of_shards" : 3, 
+            "number_of_shards" : 6, 
             "number_of_replicas" : 2 
     },
     "analysis": {
