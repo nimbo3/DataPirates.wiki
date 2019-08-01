@@ -36,6 +36,13 @@ on one of the servers cd to src directory in redis installation path and run fol
 ```
 note that redis doesn't accept host names for clustering so you need to enter the exact ip of the node.
 
+## CLI
+You can connect and control your redis node by redis-cli. Cd to redis directory and open cli with the following command:
+```
+src/redis-cli -c -p PORT
+```
+### Remove All Links
+in redis-cli run `FLUSHALL` command.
 ## Links
 [Installation](https://redis.io/download#installation)
 
