@@ -71,4 +71,11 @@ PUT /sites
     }
   }
 }
+
+DELETE sites/
+{
+  "query": {
+    "match_all": {}
+  }
+}
 ```
