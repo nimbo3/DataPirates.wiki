@@ -69,3 +69,8 @@ Tip: to automate starting kafka we need to use systemd and services (these conce
 
 [how-to-install-apache-kafka-on-ubuntu-18-04](https://www.digitalocean.com/community/tutorials/how-to-install-apache-kafka-on-ubuntu-18-04)
 
+
+```
+bin/kafka-topics.sh --zookeeper localhost:2181 --delete --topic links
+bin/kafka-topics.sh --zookeeper localhost:2181 --describe
+```
