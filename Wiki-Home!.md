@@ -1,4 +1,3 @@
-# Wiki Home!
 * ## Tools Setup
    * #### [Hadoop](https://github.com/nimbo3/DataPirates/wiki/Hadoop)
    * #### [Kafka](https://github.com/nimbo3/DataPirates/wiki/Kafka)
