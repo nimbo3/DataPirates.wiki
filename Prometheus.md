@@ -1,4 +1,5 @@
 ### Download
+Version : 2.11.1 
 [link](https://prometheus.io/download/)
 ```
 tar xvfz prometheus-*.tar.gz
