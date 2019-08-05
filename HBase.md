@@ -25,7 +25,7 @@ export HBASE_MANAGES_ZK=false
 <configuration>
         <property>
                 <name>hbase.zookeeper.quorum</name>
-                <value>master,slave1,slave2,slave3</value>
+                <value>slave1,slave2,slave3</value>
         </property>
         <property>
                 <name>hbase.rootdir</name>
