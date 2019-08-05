@@ -29,7 +29,7 @@ export HBASE_MANAGES_ZK=false
         </property>
         <property>
                 <name>hbase.rootdir</name>
-                <value>hdfs://master:9000/hbase</value>
+                <value>hdfs://localhost:9000/hbase</value>
         </property>
         <property>
                 <name>hbase.cluster.distributed</name>
