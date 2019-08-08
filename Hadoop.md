@@ -5,7 +5,7 @@
 ### Change DNS Servers To Config Without Ip
 append this to /etc/hosts
 ```
-server-ip name
+<server-ip> <hostname>
 ```
 
 ### Create User For Hadoop
