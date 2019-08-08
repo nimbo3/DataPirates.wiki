@@ -197,7 +197,7 @@ master
 ```
 **NOTE:Write `masters` for all nodes.**
 
-**ٔ NOTE: It's maybe necessary to add below line to `hadoop-env.sh` **
+**NOTE: It's maybe necessary to add below line to `hadoop-env.sh`**
 ```
 export HADOOP_CONF_DIR=/usr/local/hadoop/etc/hadoop
 ```
