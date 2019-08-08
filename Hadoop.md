@@ -196,6 +196,10 @@ Write:
 master
 ```
 **NOTE:Write `masters` for all nodes.**
+**ٔNOTE: It's maybe necessary to add below line to `hadoop-env.sh`
+```
+export HADOOP_CONF_DIR=/usr/local/hadoop/etc/hadoop
+```
 ### Set SSH port for Hadoop And Hbase
 
 In hadoop-env.sh there is the HADOOP_SSH_OPTS environment variable. I'm not really sure what it does, but you are welcome to try and set a port like so.
