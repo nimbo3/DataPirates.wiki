@@ -39,17 +39,17 @@ Save the config files.
 Now it’s time to start Kafka on each instance.
 Repeat this command on each server after switching to the Kafka server folder.
 ```
-bin/kafka-server-start.sh -daemon config/server.properties
+./kafka-server-start.sh -daemon ../config/server.properties
 ```
 
 ### Testing the setup
 In order to test the setup, you can do the following:
 On the first machine, produce some messages on the test topic. You can use this command.
 ```
-bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
+./kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
 ```
 ```
-bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test
+./kafka-console-producer.sh --broker-list localhost:9092 --topic test
 > <here you can type messages>
 ```
 List of topics
