@@ -20,11 +20,9 @@ broker.id=<id>
  
 # "somehow optional" A comma seperated list of directories under which to store log files
 log.dirs=/tmp/kafka-logs
-log.dirs=/tmp/kafka-logs
 
 # add all 3 zookeeper instances ip here
 zookeeper.connect=<ip>:2181,<ip>:2181,<ip>:2181
-zookeeper.connection.timeout.ms=6000
 ```
 and also add or uncomment below configuration if needed in `config/server.properties` on each instance:
 ```
@@ -37,7 +35,7 @@ Save the config files.
 Now it’s time to start Kafka on each instance.
 Repeat this command on each server after switching to the Kafka server folder.
 ```
-bin/kafka-server-start.sh config/server.properties
+bin/kafka-server-start.sh -daemon config/server.properties
 ```
 
 ### Testing the setup
