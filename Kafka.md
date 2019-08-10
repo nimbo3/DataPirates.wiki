@@ -57,6 +57,11 @@ On the second machine, consume those messages.
 bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
 ```
 You should be receiving the messages you have typed in the producer command.
+./kafka-server-stop.sh 
+Stop kafka on each node:
+```
+./kafka-server-stop.sh 
+```
 
 ### Some links
 [how-to-setup-zookeeper-cluster-for-kafka](https://codeforgeek.com/how-to-setup-zookeeper-cluster-for-kafka/)
