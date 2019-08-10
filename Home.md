@@ -13,6 +13,7 @@
    * #### [Alias](https://github.com/nimbo3/DataPirates/wiki/Alias-Servers-In-.Bashrc)
    * #### [SSH-Key](https://github.com/nimbo3/DataPirates/wiki/SSH-Key-Pair-Login-Password-less-To-Server)
    * #### [SSH Password Authentication](https://github.com/nimbo3/DataPirates/wiki/Disable-Password-Authentication-On-Server)
+   * #### [Check Server Ports](https://github.com/nimbo3/DataPirates/wiki/Check-Server-Ports)
    * #### [Change Hostname](https://github.com/nimbo3/DataPirates/wiki/Change-Hostname)
    * #### [Install Oracle Java](https://github.com/nimbo3/DataPirates/wiki/oracle-jdk-Install-on-your-ubuntu)
    * #### [Measure Server Bandwidth](https://github.com/nimbo3/DataPirates/wiki/Measure-Server-Network-Bandwith-with-Iperf)
