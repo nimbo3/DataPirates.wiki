@@ -28,7 +28,11 @@ and also add or uncomment below configuration if needed in `config/server.proper
 ```
 advertised.listeners = PLAINTEXT://<my.public.ip>:9092
 listeners = PLAINTEXT://0.0.0.0:9092
+
+# current node public IP or hostname
+advertised.host.name=hostname
 ```
+Please check if hostname & advertised.host.name are same.
 
 ### Start servers
 Save the config files.
