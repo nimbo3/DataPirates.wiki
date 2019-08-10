@@ -58,7 +58,7 @@ List of topics
 ```
 On the second machine, consume those messages.
 ```
-bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
+./kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
 ```
 You should be receiving the messages you have typed in the producer command.
 ./kafka-server-stop.sh 
