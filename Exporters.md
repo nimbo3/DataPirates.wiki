@@ -8,5 +8,5 @@
 ## Zookeeper
 [Download Link](https://github.com/lucianjon/zk-exporter)
 ```
-zk-exporter -port 9150 -servers slave1:2181,slave2:2181,slave3:2181 -pollinterval 30
+zk-exporter -port 9150 -servers slave1:2181,slave2:2181,slave3:2181 -pollinterval 30s
 ```
