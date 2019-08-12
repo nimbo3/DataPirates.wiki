@@ -81,3 +81,26 @@ DELETE sites/
   }
 }
 ```
+
+```
+PUT sites 
+{
+  "settings": {
+    "index" : {
+            "number_of_shards" : 6, 
+            "number_of_replicas" : 2 
+    }
+  },
+  "mappings": {
+    "properties": { 
+      "title":    { "type": "text"  }, 
+      "name":     { "type": "text"  }, 
+      "age":      { "type": "integer" },  
+      "created":  {
+        "type":   "date", 
+        "format": "strict_date_optional_time||epoch_millis"
+      }
+    }
+  }
+}
+```
