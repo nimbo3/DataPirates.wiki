@@ -117,6 +117,31 @@ PUT sites
             "tags": {
                 "type": "keyword",
                 "normalizer": "tags_normalizer"
+            },
+            "text": {
+                "type": "text",
+                "fields": {
+                    "english": {
+                        "type": "text",
+                        "analyzer": "english"
+                    },
+                    "persian": {
+                        "type": "text",
+                        "analyzer": "english"
+                    },
+                    "russian": {
+                        "type": "text",
+                        "analyzer": "russian"
+                    },
+                    "spanish": {
+                        "type": "text",
+                        "analyzer": "spanish"
+                    },
+                    "arabic": {
+                        "type": "text",
+                        "analyzer": "arabic"
+                    }
+                }
             }
         }
     }
