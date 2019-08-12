@@ -112,7 +112,8 @@ PUT sites
                 "type": "double"
             },
             "keywords": {
-                "type": "text"
+                "type": "text",
+                "analyzer": "english"
             },
             "tags": {
                 "type": "keyword",
