@@ -85,22 +85,40 @@ DELETE sites/
 ```
 PUT sites 
 {
-  "settings": {
-    "index" : {
-            "number_of_shards" : 6, 
-            "number_of_replicas" : 2 
+    "settings": {
+        "index": {
+            "number_of_shards": 6,
+            "number_of_replicas": 2
+        },
+        "analysis": {
+            "normalizer": {
+                "tags_normalizer": {
+                    "type": "custom",
+                    "char_filter": [],
+                    "filter": [
+                        "lowercase",
+                        "asciifolding"
+                    ]
+                }
+            }
+        }
+    },
+    "mappings": {
+        "properties": {
+            "domain": {
+                "type": "keyword"
+            },
+            "page-rank": {
+                "type": "double"
+            },
+            "keywords": {
+                "type": "text"
+            },
+            "tags": {
+                "type": "keyword",
+                "normalizer": "tags_normalizer"
+            }
+        }
     }
-  },
-  "mappings": {
-    "properties": { 
-      "title":    { "type": "text"  }, 
-      "name":     { "type": "text"  }, 
-      "age":      { "type": "integer" },  
-      "created":  {
-        "type":   "date", 
-        "format": "strict_date_optional_time||epoch_millis"
-      }
-    }
-  }
 }
 ```
