@@ -128,7 +128,7 @@ PUT sites
                     },
                     "persian": {
                         "type": "text",
-                        "analyzer": "english"
+                        "analyzer": "persian"
                     },
                     "russian": {
                         "type": "text",
