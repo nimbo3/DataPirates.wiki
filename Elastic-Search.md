@@ -29,6 +29,7 @@ https://www.elastic.co/guide/en/elasticsearch/reference/7.2/deb.html#deb-repo
 https://www.elastic.co/guide/en/elasticsearch/reference/7.x/modules-discovery-bootstrap-cluster.html
 
 
+## Some Queries
 ```
 PUT /sites
 {
@@ -71,7 +72,8 @@ PUT /sites
     }
   }
 }
-
+```
+```
 DELETE sites/
 {
   "query": {
