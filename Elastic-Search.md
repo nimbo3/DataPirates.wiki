@@ -83,6 +83,7 @@ PUT sites
             },
             "text": {
                 "type": "text",
+                "analyzer": "english",
                 "fields": {
                     "raw": {
                         "type": "keyword"
