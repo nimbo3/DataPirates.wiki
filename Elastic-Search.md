@@ -94,3 +94,8 @@ PUT sites
     }
 }
 ```
+
+Analyzers :
+```
+persian, english, arabic, russian, spanish
+```
