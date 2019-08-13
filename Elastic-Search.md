@@ -67,6 +67,9 @@ PUT sites-en
                 "type": "text",
                 "analyzer": "english"
             },
+            "link": {
+                "type": "keyword"
+            },
             "domain": {
                 "type": "keyword"
             },
