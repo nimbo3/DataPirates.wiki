@@ -8,6 +8,7 @@
    * #### [Redis](https://github.com/nimbo3/DataPirates/wiki/Redis)
    * #### [Prometheus](https://github.com/nimbo3/DataPirates/wiki/Prometheus)
 * ## Servers and Devops
+   * #### [Ansible](https://github.com/nimbo3/DataPirates/wiki/Ansible)
    * #### [UFW](https://github.com/nimbo3/DataPirates/wiki/UFW-Firewall)
    * #### [Nginx](https://github.com/nimbo3/DataPirates/wiki/Nginx)
    * #### [Alias](https://github.com/nimbo3/DataPirates/wiki/Alias-Servers-In-.Bashrc)
