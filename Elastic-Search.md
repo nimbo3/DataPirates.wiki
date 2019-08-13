@@ -63,6 +63,10 @@ PUT sites
     },
     "mappings": {
         "properties": {
+            "title": {
+                "type": "text",
+                "analyzer": "english"
+            },
             "domain": {
                 "type": "keyword"
             },
@@ -87,16 +91,5 @@ PUT sites
             }
         }
     }
-}
-```
-
-```
-POST sites/_doc/
-{
-    "domain" : "google.com",
-    "page-rank" : "0.12",
-    "keywords" : "google gmail images",
-    "tags" : "google gmail images searching",
-    "text" : "google is a good site that service to us"
 }
 ```
