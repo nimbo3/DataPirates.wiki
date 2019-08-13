@@ -10,5 +10,5 @@ sudo apt install ansible
 ```
 ansible-playbook crawler-deploy-playbook.yml -i inventory -v
 ```
--v : verbose mode
--i : inventory location
+-v : verbose mode  
+-i : inventory location  
