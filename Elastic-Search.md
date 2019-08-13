@@ -109,77 +109,7 @@ PUT sites
                 "type": "keyword"
             },
             "page-rank": {
-                "type": "double"
-            },
-            "keywords": {
-                "type": "text",
-                "analyzer": "english"
-            },
-            "tags": {
-                "type": "keyword",
-                "normalizer": "tags_normalizer"
-            },
-            "text": {
-                "type": "text",
-                "fields": {
-                    "raw": {
-                        "type": "keyword"
-                    },
-                    "english": {
-                        "type": "text",
-                        "analyzer": "english"
-                    },
-                    "persian": {
-                        "type": "text",
-                        "analyzer": "persian"
-                    },
-                    "russian": {
-                        "type": "text",
-                        "analyzer": "russian"
-                    },
-                    "spanish": {
-                        "type": "text",
-                        "analyzer": "spanish"
-                    },
-                    "arabic": {
-                        "type": "text",
-                        "analyzer": "arabic"
-                    }
-                }
-            }
-        }
-    }
-}
-```
-
-```
-PUT sites 
-{
-    "settings": {
-        "index": {
-            "number_of_shards": 6,
-            "number_of_replicas": 2
-        },
-        "analysis": {
-            "normalizer": {
-                "tags_normalizer": {
-                    "type": "custom",
-                    "char_filter": [],
-                    "filter": [
-                        "lowercase",
-                        "asciifolding"
-                    ]
-                }
-            }
-        }
-    },
-    "mappings": {
-        "properties": {
-            "domain": {
-                "type": "keyword"
-            },
-            "page-rank": {
-                "type": "double"
+                "type": "rank_feature"
             },
             "keywords": {
                 "type": "text",
