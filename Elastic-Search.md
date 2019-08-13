@@ -41,7 +41,7 @@ DELETE sites/
 ```
 
 ```
-PUT sites 
+PUT sites-en
 {
     "settings": {
         "index": {
@@ -98,4 +98,8 @@ PUT sites
 Analyzers :
 ```
 persian, english, arabic, russian, spanish
+```
+lang Detector :
+```
+fa, en, ar, ru, es
 ```
