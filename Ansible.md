@@ -8,5 +8,7 @@ sudo apt install ansible
 
 ## Run Playbook
 ```
-ansible-playbook playbook.yml -i inventory -v
+ansible-playbook crawler-deploy-playbook.yml -i inventory -v
 ```
+-v : verbose mode
+-i : inventory location
