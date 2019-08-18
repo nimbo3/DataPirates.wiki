@@ -15,7 +15,7 @@ Then `source ~/.bashrc`
 ```
 export JAVA_HOME="/usr/lib/jvm/jdk1.8.0_211"
 ```
-**Tell HBase whether it should manage it's own instance of Zookeeper or not. **
+**Tell HBase whether it should manage it's own instance of Zookeeper or not.**
 ```
 export HBASE_MANAGES_ZK=false
 ```
