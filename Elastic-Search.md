@@ -67,24 +67,24 @@ PUT sites-en
                 "type": "text",
                 "analyzer": "english",
                 "fields": {
-                    "auto-complete": {
-                        "type": "search_as_you_type"
-                    }
+                  "auto-complete": {
+                      "type": "search_as_you_type"
+                  }
                 }
             },
             "link": {
                 "type": "keyword"
             },
             "domain": {
-                "type": "keyword"
+              "type": "keyword"
             },
             "page-rank": {
-                "type": "rank_feature",
-                "fields": {
-                    "double": {
-                        "type": "double"
-                    }
+              "type": "double",
+              "fields": {
+                "rank_feature": {
+                  "type": "rank_feature"
                 }
+              }
             },
             "keywords": {
                 "type": "text",
@@ -99,7 +99,7 @@ PUT sites-en
                 "analyzer": "english",
                 "fields": {
                     "raw": {
-                        "type": "keyword"
+                      "type": "keyword"
                     }
                 }
             }
