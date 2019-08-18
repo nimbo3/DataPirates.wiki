@@ -51,3 +51,7 @@ chown -R hadoop:hadoop /usr/local/hbase/
 ```
 export HBASE_SSH_OPTS="-p <num>"
 ```
+### Create Table With Compression & Encoding
+```
+create 's',{NAME=>'l',COMPRESSION=>'LZ4',DATA_BLOCK_ENCODING=>'FAST_DIFF'}
+```
