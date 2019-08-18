@@ -65,7 +65,12 @@ PUT sites-en
         "properties": {
             "title": {
                 "type": "text",
-                "analyzer": "english"
+                "analyzer": "english",
+                "fields": {
+                    "auto-complete": {
+                        "type": "search_as_you_type"
+                    }
+                }
             },
             "link": {
                 "type": "keyword"
