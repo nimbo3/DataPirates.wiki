@@ -74,7 +74,12 @@ PUT sites-en
                 "type": "keyword"
             },
             "page-rank": {
-                "type": "rank_feature"
+                "type": "rank_feature",
+                "fields": {
+                    "double": {
+                        "type": "double"
+                    }
+                }
             },
             "keywords": {
                 "type": "text",
