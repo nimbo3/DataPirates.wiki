@@ -7,7 +7,7 @@
    * #### [HBase](https://github.com/nimbo3/DataPirates/wiki/HBase)
    * #### [Redis](https://github.com/nimbo3/DataPirates/wiki/Redis)
    * #### [Prometheus](https://github.com/nimbo3/DataPirates/wiki/Prometheus)
-   * #### [hadoop native library error](https://github.com/nimbo3/DataPirates/wiki/hadoop native library error)
+   * #### [hadoop native library error](https://github.com/nimbo3/DataPirates/wiki/hadoop-native-library-error)
 * ## Servers and Devops
    * #### [Ansible](https://github.com/nimbo3/DataPirates/wiki/Ansible)
    * #### [UFW](https://github.com/nimbo3/DataPirates/wiki/UFW-Firewall)
