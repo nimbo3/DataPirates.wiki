@@ -72,7 +72,7 @@ export YARN_RESOURCEMANAGER_USER="hadoop"
 export YARN_NODEMANAGER_USER="hadoop"
 ```
 
-### In `hdfs-site.xml`
+### In `hdfs-site.xml` for master
 ```
 <configuration>
         <property>
@@ -80,7 +80,25 @@ export YARN_NODEMANAGER_USER="hadoop"
                 <value>2</value>
         </property>
         <property>
-                <name>dfs.namenode.name.dir</name>
+                <name>dfs.namenode.name.dir</name> # this namenode property is only for master
+                <value>file:///usr/local/hadoop/hdfs/data</value>
+        </property>
+        <property>
+                <name>dfs.permission</name>
+                <value>false</value>
+        </property>
+</configuration>
+```
+
+### In `hdfs-site.xml` for other slaves
+```
+<configuration>
+        <property>
+                <name>dfs.replication</name>
+                <value>2</value>
+        </property>
+        <property>
+                <name>dfs.datanode.data.dir</name># this datanode property is only for slaves
                 <value>file:///usr/local/hadoop/hdfs/data</value>
         </property>
         <property>
