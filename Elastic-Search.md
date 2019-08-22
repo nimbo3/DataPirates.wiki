@@ -41,20 +41,6 @@ DELETE sites/
 ```
 
 ```
-PUT /my_index
-{
-  "mappings": {
-    "properties": {
-      "text": {
-        "type": "text",
-        "term_vector": "with_positions_offsets_payloads",
-        "store" : true,
-        "analyzer" : "en_US"
-       }
-    }
-  },
-}
-
 PUT sites-en
 {
     "settings": {
