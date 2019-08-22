@@ -45,8 +45,8 @@ PUT sites-en
 {
    "settings":{
       "index":{
-         "number_of_shards":6,
-         "number_of_replicas":1
+         "number_of_shards":1,
+         "number_of_replicas":0
       },
       "analysis":{
          "tokenizer":{
@@ -80,49 +80,49 @@ PUT sites-en
                "tokenizer":"comma"
             }
          }
-      },
-      "mappings":{
-         "properties":{
-            "title":{
-               "type":"text",
-               "analyzer":"en_US",
-               "fields":{
-                  "auto-complete":{
-                     "type":"search_as_you_type"
-                  }
+      }
+   },
+   "mappings":{
+      "properties":{
+         "title":{
+            "type":"text",
+            "analyzer":"en_US",
+            "fields":{
+               "auto-complete":{
+                  "type":"search_as_you_type"
                }
-            },
-            "link":{
-               "type":"keyword"
-            },
-            "domain":{
-               "type":"keyword"
-            },
-            "page-rank":{
-               "type":"double",
-               "fields":{
-                  "rank_feature":{
-                     "type":"rank_feature"
-                  }
+            }
+         },
+         "link":{
+            "type":"keyword"
+         },
+         "domain":{
+            "type":"keyword"
+         },
+         "page-rank":{
+            "type":"double",
+            "fields":{
+               "rank_feature":{
+                  "type":"rank_feature"
                }
-            },
-            "keywords":{
-               "type":"text",
-               "analyzer":"en_US"
-            },
-            "tags":{
-               "type":"text",
-               "analyzer":"tag_analyzer"
-            },
-            "text":{
-               "type":"text",
-               "term_vector":"with_positions_offsets_payloads",
-               "store":true,
-               "analyzer":"en_US",
-               "fields":{
-                  "raw":{
-                     "type":"keyword"
-                  }
+            }
+         },
+         "keywords":{
+            "type":"text",
+            "analyzer":"en_US"
+         },
+         "tags":{
+            "type":"text",
+            "analyzer":"tag_analyzer"
+         },
+         "text":{
+            "type":"text",
+            "term_vector":"with_positions_offsets_payloads",
+            "store":true,
+            "analyzer":"en_US",
+            "fields":{
+               "raw":{
+                  "type":"keyword"
                }
             }
          }
