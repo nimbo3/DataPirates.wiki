@@ -43,91 +43,91 @@ DELETE sites/
 ```
 PUT sites-en
 {
-    "settings": {
-        "index": {
-            "number_of_shards": 6,
-            "number_of_replicas": 1
-        },
-    "analysis": {
-       "tokenizer" : {
-                "comma" : {
-                    "type" : "pattern",
-                    "pattern" : ","
-                }
-         },
-       "filter": {
-        "english_stop": {
-          "type":       "stop",
-          "stopwords_path": "stopwords/english.txt" 
-        },
-        "en_US": {
-          "type":     "hunspell",
-          "language": "en_US" 
-        }
+   "settings":{
+      "index":{
+         "number_of_shards":6,
+         "number_of_replicas":1
       },
-      "analyzer": {
-        "en_US": {
-          "tokenizer":  "standard",
-          "filter": [
-            "lowercase",
-            "en_US",
-            "english_stop",
-            "type_as_payload"
-          ]
-        }
-      }
-      "tag_analyzer": {
-        "type": "custom",
-        "tokenizer":  "comma"
-      }
-    }
-  },
-    "mappings": {
-        "properties": {
-            "title": {
-                "type": "text",
-                "analyzer": "en_US",
-                "fields": {
-                  "auto-complete": {
-                      "type": "search_as_you_type"
-                  }
-                }
-            },
-            "link": {
-                "type": "keyword"
-            },
-            "domain": {
-              "type": "keyword"
-            },
-            "page-rank": {
-              "type": "double",
-              "fields": {
-                "rank_feature": {
-                  "type": "rank_feature"
-                }
-              }
-            },
-            "keywords": {
-                "type": "text",
-                "analyzer": "en_US"
-            },
-            "tags": {
-                "type": "text",
-                 "analyzer": "tag_analyzer"
-            },
-            "text": {
-                "type": "text",
-                "term_vector": "with_positions_offsets_payloads",
-                "store" : true,
-                "analyzer": "en_US",
-                "fields": {
-                    "raw": {
-                      "type": "keyword"
-                    }
-                }
+      "analysis":{
+         "tokenizer":{
+            "comma":{
+               "type":"pattern",
+               "pattern":","
             }
-        }
-    }
+         },
+         "filter":{
+            "english_stop":{
+               "type":"stop",
+               "stopwords_path":"stopwords/english.txt"
+            },
+            "en_US":{
+               "type":"hunspell",
+               "language":"en_US"
+            }
+         },
+         "analyzer":{
+            "en_US":{
+               "tokenizer":"standard",
+               "filter":[
+                  "lowercase",
+                  "en_US",
+                  "english_stop",
+                  "type_as_payload"
+               ]
+            },
+            "tag_analyzer":{
+               "type":"custom",
+               "tokenizer":"comma"
+            }
+         }
+      },
+      "mappings":{
+         "properties":{
+            "title":{
+               "type":"text",
+               "analyzer":"en_US",
+               "fields":{
+                  "auto-complete":{
+                     "type":"search_as_you_type"
+                  }
+               }
+            },
+            "link":{
+               "type":"keyword"
+            },
+            "domain":{
+               "type":"keyword"
+            },
+            "page-rank":{
+               "type":"double",
+               "fields":{
+                  "rank_feature":{
+                     "type":"rank_feature"
+                  }
+               }
+            },
+            "keywords":{
+               "type":"text",
+               "analyzer":"en_US"
+            },
+            "tags":{
+               "type":"text",
+               "analyzer":"tag_analyzer"
+            },
+            "text":{
+               "type":"text",
+               "term_vector":"with_positions_offsets_payloads",
+               "store":true,
+               "analyzer":"en_US",
+               "fields":{
+                  "raw":{
+                     "type":"keyword"
+                  }
+               }
+            }
+         }
+      }
+   }
 }
 ```
 
