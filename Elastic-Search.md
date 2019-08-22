@@ -41,6 +41,20 @@ DELETE sites/
 ```
 
 ```
+PUT /my_index
+{
+  "mappings": {
+    "properties": {
+      "text": {
+        "type": "text",
+        "term_vector": "with_positions_offsets_payloads",
+        "store" : true,
+        "analyzer" : "en_US"
+       }
+    }
+  },
+}
+
 PUT sites-en
 {
     "settings": {
@@ -48,24 +62,45 @@ PUT sites-en
             "number_of_shards": 6,
             "number_of_replicas": 1
         },
-        "analysis": {
-            "normalizer": {
-                "tags_normalizer": {
-                    "type": "custom",
-                    "char_filter": [],
-                    "filter": [
-                        "lowercase",
-                        "asciifolding"
-                    ]
+    "analysis": {
+       "tokenizer" : {
+                "comma" : {
+                    "type" : "pattern",
+                    "pattern" : ","
                 }
-            }
+         },
+       "filter": {
+        "english_stop": {
+          "type":       "stop",
+          "stopwords_path": "stopwords/english.txt" 
+        },
+        "en_US": {
+          "type":     "hunspell",
+          "language": "en_US" 
         }
-    },
+      },
+      "analyzer": {
+        "en_US": {
+          "tokenizer":  "standard",
+          "filter": [
+            "lowercase",
+            "en_US",
+            "english_stop",
+            "type_as_payload"
+          ]
+        }
+      }
+      "tag_analyzer": {
+        "type": "custom",
+        "tokenizer":  "comma"
+      }
+    }
+  },
     "mappings": {
         "properties": {
             "title": {
                 "type": "text",
-                "analyzer": "english",
+                "analyzer": "en_US",
                 "fields": {
                   "auto-complete": {
                       "type": "search_as_you_type"
@@ -88,15 +123,17 @@ PUT sites-en
             },
             "keywords": {
                 "type": "text",
-                "analyzer": "english"
+                "analyzer": "en_US"
             },
             "tags": {
-                "type": "keyword",
-                "normalizer": "tags_normalizer"
+                "type": "text",
+                 "analyzer": "tag_analyzer"
             },
             "text": {
                 "type": "text",
-                "analyzer": "english",
+                "term_vector": "with_positions_offsets_payloads",
+                "store" : true,
+                "analyzer": "en_US",
                 "fields": {
                     "raw": {
                       "type": "keyword"
