@@ -121,7 +121,7 @@ PUT sites-en
          },
          "text":{
             "type":"text",
-            "term_vector":"with_positions_offsets_payloads",
+            "term_vector":"yes",
             "analyzer":"en_US",
             "fields":{
                "raw":{
