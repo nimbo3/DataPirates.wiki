@@ -136,6 +136,80 @@ PUT sites-en
 }
 ```
 
+```
+PUT sites-ar
+{
+   "settings":{
+     "index":{
+         "number_of_shards":"6",
+         "number_of_replicas":"1"
+      },
+      "analysis":{
+          "tokenizer":{
+             "comma":{
+                "type":"pattern",
+                "pattern":","
+             }
+          },
+          "analyzer":{
+             "tag_analyzer":{
+               "type":"standard",
+               "tokenizer":"comma",
+               "filter" : [
+                  "trim",
+                  "asciifolding"
+               ]
+            }
+          }
+       }
+   },
+   "mappings":{
+      "properties":{
+         "domain":{
+            "type":"keyword"
+         },
+         "keywords":{
+            "type":"text",
+            "analyzer":"arabic"
+         },
+         "link":{
+            "type":"keyword"
+         },
+         "page-rank":{
+            "type":"double",
+            "fields":{
+               "rank_feature":{
+                  "type":"rank_feature"
+               }
+            }
+         },
+         "tags":{
+            "type":"text",
+            "analyzer":"tag_analyzer"
+         },
+         "text":{
+            "type":"text",
+            "fields":{
+               "raw":{
+                  "type":"keyword"
+               }
+            },
+            "analyzer":"arabic"
+         },
+         "title":{
+            "type":"text",
+            "fields":{
+               "auto-complete":{
+                  "type":"search_as_you_type"
+               }
+            },
+            "analyzer":"arabic"
+         }
+      }
+   }
+}
+```
+
 Analyzers :
 ```
 persian, english, arabic, russian, spanish
