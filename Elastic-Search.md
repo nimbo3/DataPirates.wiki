@@ -72,7 +72,6 @@ PUT sites-en
                   "lowercase",
                   "en_US",
                   "english_stop",
-                  "type_as_payload",
                   "asciifolding"
                ]
             },
@@ -123,7 +122,6 @@ PUT sites-en
          "text":{
             "type":"text",
             "term_vector":"with_positions_offsets_payloads",
-            "store":true,
             "analyzer":"en_US",
             "fields":{
                "raw":{
