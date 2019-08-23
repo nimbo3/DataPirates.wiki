@@ -72,13 +72,17 @@ PUT sites-en
                   "lowercase",
                   "en_US",
                   "english_stop",
-                  "type_as_payload"
+                  "type_as_payload",
+                  "asciifolding"
                ]
             },
             "tag_analyzer":{
                "type":"standard",
                "tokenizer":"comma",
-               "filter" : ["trim"]
+               "filter" : [
+                  "trim",
+                  "asciifolding"
+               ]
             }
          }
       }
