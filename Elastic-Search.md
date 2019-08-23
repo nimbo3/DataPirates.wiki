@@ -77,7 +77,8 @@ PUT sites-en
             },
             "tag_analyzer":{
                "type":"standard",
-               "tokenizer":"comma"
+               "tokenizer":"comma",
+               "filter" : ["trim"]
             }
          }
       }
