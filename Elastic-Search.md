@@ -71,16 +71,14 @@ PUT sites-en
                "filter":[
                   "lowercase",
                   "en_US",
-                  "english_stop",
-                  "asciifolding"
+                  "english_stop"
                ]
             },
             "tag_analyzer":{
                "type":"standard",
                "tokenizer":"comma",
                "filter" : [
-                  "trim",
-                  "asciifolding"
+                  "trim"
                ]
             }
          }
