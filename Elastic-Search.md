@@ -138,28 +138,10 @@ PUT sites-en
 PUT sites-ar
 {
    "settings":{
-     "index":{
+      "index":{
          "number_of_shards":"6",
          "number_of_replicas":"1"
-      },
-      "analysis":{
-          "tokenizer":{
-             "comma":{
-                "type":"pattern",
-                "pattern":","
-             }
-          },
-          "analyzer":{
-             "tag_analyzer":{
-               "type":"standard",
-               "tokenizer":"comma",
-               "filter" : [
-                  "trim",
-                  "asciifolding"
-               ]
-            }
-          }
-       }
+      }
    },
    "mappings":{
       "properties":{
@@ -180,10 +162,6 @@ PUT sites-ar
                   "type":"rank_feature"
                }
             }
-         },
-         "tags":{
-            "type":"text",
-            "analyzer":"tag_analyzer"
          },
          "text":{
             "type":"text",
