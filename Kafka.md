@@ -26,7 +26,7 @@ zookeeper.connect=<ip>:2181,<ip>:2181,<ip>:2181
 ```
 and also add or uncomment below configuration if needed in `config/server.properties` on each instance:
 ```
-advertised.listeners = PLAINTEXT://<my.public.ip>:9092
+advertised.listeners = PLAINTEXT://<my.public.ip>:9092 # maybe not necessary its deprecated don't use it
 listeners = PLAINTEXT://0.0.0.0:9092
 
 # current node public IP or hostname
