@@ -45,3 +45,9 @@ nano $HADOOP_HOME/etc/hadoop/hadoop-env.sh
 export HADOOP_COMMON_LIB_NATIVE_DIR=${HADOOP_HOME}/lib/native
 export HADOOP_OPTS="-Djava.library.path=${HADOOP_HOME}/lib/native/"
 ```
+8) do the following for hbase:
+```
+cd /usr/local/hbase
+mkdir -p lib/native
+ln -s $HADOOP_HOME/lib/native lib/native/Linux-amd64-64
+```
