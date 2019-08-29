@@ -84,8 +84,15 @@ Tip: to automate starting kafka we need to use systemd and services (these conce
 ```
 bin/kafka-topics.sh --zookeeper localhost:2181 --delete --topic links
 bin/kafka-topics.sh --zookeeper localhost:2181 --describe
+
 bin/kafka-consumer-groups.sh --bootstrap-server slave1:9092  --describe --group tester
+
+bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --group link-consumer --topic links --reset-offsets --to-offset 57000000 --execute
+
+kafka-consumer-groups --bootstrap-server <kafkahost:port> --group <group_id> --topic <topic_name> --reset-offsets --to-earliest --execute
+[source](https://gist.github.com/marwei/cd40657c481f94ebe273ecc16601674b)
 ```
+
 
 
 ### Exporter
