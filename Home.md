@@ -23,3 +23,4 @@
    * #### [Travis and SonarQube](https://github.com/nimbo3/DataPirates/wiki/travis-and-sonarQube)
    * #### [Nano Basics](https://github.com/nimbo3/DataPirates/wiki/nano-read-write)
    * #### [Modular Project using Maven](https://github.com/nimbo3/DataPirates/wiki/maven-modular-project)
+   * #### [Anaconda and Jupyter](https://github.com/nimbo3/DataPirates/wiki/Anaconda-and-Jupyter)
