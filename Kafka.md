@@ -86,3 +86,7 @@ bin/kafka-topics.sh --zookeeper localhost:2181 --delete --topic links
 bin/kafka-topics.sh --zookeeper localhost:2181 --describe
 bin/kafka-consumer-groups.sh --bootstrap-server slave1:9092  --describe --group tester
 ```
+
+
+### Exporter
+[Donwload](https://github.com/danielqsj/kafka_exporter/releases)
