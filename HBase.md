@@ -55,3 +55,10 @@ export HBASE_SSH_OPTS="-p <num>"
 ```
 create 's',{NAME=>'l',COMPRESSION=>'LZ4',DATA_BLOCK_ENCODING=>'FAST_DIFF'}
 ```
+## Monitoring
+put [jmx_exporter.jar](https://github.com/prometheus/jmx_exporter/releases) and config.yaml in hbase bin directory and add the following command to the `conf/hbase-env.sh`
+```
+if [ `lsof -n -i:9060 | grep LISTEN | wc -l` == "0" ]; then
+  HBASE_OPTS="$HBASE_OPTS -javaagent:/usr/local/hbase/bin/jmx_exporter.jar=9060:/usr/local/hbase/bin/config.yaml"
+fi
+```
