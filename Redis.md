@@ -43,6 +43,63 @@ src/redis-cli -c -p PORT
 ```
 ### Remove All Links
 in redis-cli run `FLUSHALL` command.
+
+## redis-exporter:
+```
+wget https://github.com/oliver006/redis_exporter/releases/download/v1.0.4/redis_exporter-v1.0.4.linux-amd64.tar.gz
+tar xzf redis_exporter-v1.0.4.linux-amd64.tar.gz
+cd redis_exporter-v1.0.4.linux-amd64/
+mv redis_exporter /usr/local/bin/
+cd /etc/systemd/system
+nano redis_exporter.service
+```
+after opening `redis_exporter.service` file with nano, write the following into it:
+```
+[Unit]
+Description=Prometheus
+Documentation=https://github.com/oliver006/redis_exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStart=/usr/local/bin/redis_exporter \
+  --log-format=txt \
+  --namespace=redis \
+  --web.listen-address=:9121 \
+  --web.telemetry-path=/metrics \
+  --redis.addr=redis://localhost:7000
+
+SyslogIdentifier=redis_exporter
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+now you are ready to start the service:
+```
+systemctl start redis_exporter.service
+#check if it is started with following command:
+systemctl status redis_exporter.service
+```
+finally you should connect to **master** and change prometheus.yml file and add this exporter to it:
+```
+cd /usr/local/prometheus
+nano prometheus.yml
+```
+copy this part to your `yml` file or if it already exists, just edit it:
+```
+#only add servers that export metrics
+- job_name: 'redis_exporter'
+    static_configs:
+      - targets: ['slave1:9121']
+      - targets: ['slave2:9121']
+      - targets: ['master:9121']
+      - targets: ['slave3:9121']
+``` 
 ## Links
 [Installation](https://redis.io/download#installation)
 
