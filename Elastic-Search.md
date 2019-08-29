@@ -24,6 +24,58 @@ change config/elasticsearch.yml to this settings.
 
 `nohup bin/elasticsearch &`
 
+## exporter
+```
+wget https://github.com/justwatchcom/elasticsearch_exporter/releases/download/v1.1.0/elasticsearch_exporter-1.1.0.linux-amd64.tar.gz
+tar xzf elasticsearch_exporter-1.1.0.linux-amd64.tar.gz
+mv elasticsearch_exporter-1.1.0.linux-amd64/ elasticsearch_exporter
+mv elasticsearch_exporter/ /usr/local/bin
+cd /etc/systemd/system
+nano elastic_exporter.service
+```
+after opening elastic_exporter.service file with nano, write the following into it:
+```
+[Unit]
+Description=Prometheus
+Documentation=https://github.com/justwatchcom/elasticsearch_exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStart=/usr/local/bin/elasticsearch/elasticsearch_exporter \
+  --es.all \ #If true, query stats for all nodes in the cluster, rather than just the node we connect to.
+  --es.indices \ #If true, query stats for all indices in the cluster.
+  --es.shards \ #If true, query stats for all indices in the cluster, including shard-level stats
+  --web.listen-address=:9114 \
+  --es.uri=http://slave3:9200 # this should be a node that is alive and has elasticsearch
+
+SyslogIdentifier=es_exporter
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+now you are ready to start the service:
+```
+systemctl start elastic_exporter.service
+#check if it is started with following command:
+systemctl status elastic_exporter.service
+```
+finally you should connect to master and change prometheus.yml file and add this exporter to it:
+```
+cd /usr/local/prometheus
+nano prometheus.yml
+```
+copy this part to your yml file or if it already exists, just edit it:
+```
+- job_name: 'es_exporter'
+    static_configs:
+      - targets: ['master:9114'] # this is assumed that exporter is on master and only one is enough 
+```
 ## Useful links
 https://www.elastic.co/guide/en/elasticsearch/reference/7.2/deb.html#deb-repo
 https://www.elastic.co/guide/en/elasticsearch/reference/7.x/modules-discovery-bootstrap-cluster.html
